@@ -16,7 +16,10 @@ def create_customer(customer: dict):
     return {"message": "Customer created successfully.", "customer": customer}
 
 
-
+@app.get("/customers/{customer_id}")
+def get_customer_by_id(customer_id: int):
+    # Placeholder logic - replace with actual customer retrieval logic
+    return {"customer_id": customer_id, "customer_name": "John Doe", "age": 30, "email": "john.doe@example.com"}
 
 
 
