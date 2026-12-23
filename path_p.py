@@ -26,3 +26,8 @@ def get_customer_model(model_name: str, customer_id: int):
         return {"error": f"Customer {customer_id} not found."}
     profile = customer_data[customer_id]
     return {"model_name": model_name, "customer_id": customer_id, "customer_name": profile["customer_name"], "age": profile["age"], "email": profile["email"]}
+
+#QUERY PARAMETER
+@app.get("/customers/")
+def get_customers(name: str = None, age: int = None):
+    return {"name": name, "age": age}
